@@ -2,6 +2,7 @@ import time
 import csv
 import threading
 from datetime import datetime
+from pymodbus import pymodbus_apply_logging_config
 from pymodbus.client import ModbusTcpClient
 from pymodbus.exceptions import ModbusException
 import config
@@ -18,7 +19,7 @@ def read_modbus_registers(client):
     """WATER_LEVEL & TEMPERATURE reading."""
     """Return (WATER_LEVEL, TEMPERATURE) or (None, None)"""
     try:
-        result = client.read_holding_registers(address=0, count=2, unit=1)
+        result = client.read_holding_registers(address=0, count=2, slave=1)
         if result.isError():
             print(f"Modbus Reading Error: {result}")
             return None, None
@@ -68,7 +69,7 @@ def collection_loop():
             water, temp = read_modbus_registers(client)
             if water is not None and temp is not None:
                 alarm = alarm_if_needed(water)
-                # update global variables）
+                # update global variables
                 latest_data["water_level"] = water
                 latest_data["temperature"] = temp
                 latest_data["timestamp"] = datetime.now().isoformat()
