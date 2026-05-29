@@ -1,16 +1,35 @@
-# config.py
-MODBUS_HOST = "127.0.0.1"   # Modbus Slave
-MODBUS_PORT = 502           # Modbus TCP
+import json
+import os
 
-# PLC address
-REG_WATER_LEVEL = 0     # 0x00
-REG_TEMPERATURE = 1     # 0x01
+CONFIG_FILE = "points_config.json"
 
-COLLECT_INTERVAL = 5
+_defaults = {
+    "modbus_host": "127.0.0.1",
+    "modbus_port": 502,
+    "collect_interval": 5,
+    "csv_filename": "plc_data.csv",
+    "api_port": 5000,
+    "points": []
+}
 
-CSV_FILENAME = "plc_data.csv"
 
-WATER_LEVEL_ALARM = 90 
+def _load():
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, 'r') as f:
+                content = f.read().strip()
+                if content:
+                    return json.loads(content)
+        except (json.JSONDecodeError, Exception):
+            pass
+    return dict(_defaults)
 
-# REST API port
-API_PORT = 5000
+
+_cfg = _load()
+
+MODBUS_HOST = _cfg.get("modbus_host", _defaults["modbus_host"])
+MODBUS_PORT = _cfg.get("modbus_port", _defaults["modbus_port"])
+COLLECT_INTERVAL = _cfg.get("collect_interval", _defaults["collect_interval"])
+CSV_FILENAME = _cfg.get("csv_filename", _defaults["csv_filename"])
+API_PORT = _cfg.get("api_port", _defaults["api_port"])
+POINTS = _cfg.get("points", _defaults["points"])

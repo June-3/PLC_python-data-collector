@@ -1,0 +1,42 @@
+{
+  "points": [
+    {
+      "name": "water_level",
+      "address": 0,
+      "register_type": "holding_register",
+      "data_type": "uint16",
+      "unit": "%",
+      "slave": 1,
+      "alarm_enabled": true,
+      "alarm_threshold": 90,
+      "alarm_direction": "above"
+    },
+    {
+      "name": "temperature",
+      "address": 1,
+      "register_type": "holding_register",
+      "data_type": "uint16",
+      "unit": "\u00b0C",
+      "slave": 1,
+      "alarm_enabled": false,
+      "alarm_threshold": null,
+      "alarm_direction": "above"
+    },
+    {
+      "name": "TestValue 3",
+      "address": 2,
+      "register_type": "holding_register",
+      "data_type": "uint16",
+      "unit": "%",
+      "slave": 1,
+      "alarm_enabled": true,
+      "alarm_threshold": 90.0,
+      "alarm_direction": "above"
+    }
+  ],
+  "modbus_host": "127.0.0.1",
+  "modbus_port": 502,
+  "collect_interval": 5,
+  "csv_filename": "plc_data.csv",
+  "api_port": 5000
+}
